@@ -4,7 +4,6 @@ import java.util.HashMap;
 import java.util.Map;
 
 import net.minecraft.entity.Entity;
-import net.minecraft.entity.LivingEntity;
 import net.minecraft.sound.SoundEvent;
 
 public final class SifongSpinManager {
@@ -25,15 +24,11 @@ public final class SifongSpinManager {
 
     public static void tickSpin(Entity mob) {
         if (!Boolean.TRUE.equals(stuned.get(mob))) return;
-        if (!(mob instanceof LivingEntity living)) return;
-
-        float curYaw = living.getYaw();
+        float curYaw = mob.getYaw();
         float curSpeed = spinSpeeds.getOrDefault(mob, 10f);
         float newSpeed = curSpeed * 1.06f;
         if (newSpeed > 60f) newSpeed = 60f;
-        living.prevBodyYaw = curYaw;
-        living.setYaw(curYaw + newSpeed);
-        living.bodyYaw = living.getYaw();
+        mob.setYaw(curYaw + newSpeed);
         spinSpeeds.put(mob, newSpeed);
     }
 
