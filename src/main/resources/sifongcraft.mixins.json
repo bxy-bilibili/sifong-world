@@ -2,7 +2,7 @@
   "required": true,
   "minVersion": "0.1.3",
   "package": "com.sifong.sifongcraft.mixin",
-  "compatibilityLevel": "JAVA_17",
+  "compatibilityLevel": "JAVA_21",
   "client": [
     "LivingEntityMixin",
     "MinecraftClientMixin"
