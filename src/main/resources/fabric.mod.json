@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "sifongcraft",
+  "version": "${version}",
+  "name": "司凤世界（SifongCraft）",
+  "description": "生物被定住并播放司凤歌曲",
+  "authors": [
+    "bu_xu_yao"
+  ],
+  "contact": {},
+  "license": "All Rights Reserved",
+  "icon": "assets/sifongcraft/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.sifong.sifongcraft.SifongCraft"
+    ]
+  },
+  "mixins": [
+    {
+      "config": "sifongcraft.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.118.4",
+    "minecraft": "~1.21.6",
+    "java": ">=17"
+  }
+}

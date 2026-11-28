@@ -1,0 +1,29 @@
+# gradle
+build/
+!gradle/wrapper/gradle-wrapper.jar
+.gradle/
+
+# loom
+remappedSrc/
+run/
+
+# eclipse
+*.launch
+
+# idea
+*.iml
+*.ipr
+*.iws
+.idea/
+out/
+
+# vscode
+.vscode/
+
+# fabric
+run-client/
+run-server/
+run/
+
+# mac
+.DS_Store

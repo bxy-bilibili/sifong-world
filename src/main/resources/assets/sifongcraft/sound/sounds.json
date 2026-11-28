@@ -1,0 +1,68 @@
+{
+  "xing_cha_hui": {
+    "sounds": [
+      "sifong_sounds/xing_cha_hui.ogg"
+    ],
+    "subtitle": "subtitles.sifongcraft.xing_cha_hui"
+  },
+  "dongnan_kuxingshan": {
+    "sounds": [
+      "sifong_sounds/dongnan_kuxingshan.ogg"
+    ],
+    "subtitle": "subtitles.sifongcraft.dongnan_kuxingshan"
+  },
+  "jiangjieshi": {
+    "sounds": [
+      "sifong_sounds/jiangjieshi.ogg"
+    ],
+    "subtitle": "subtitles.sifongcraft.jiangjieshi"
+  },
+  "zhin_yin_ni_tai_mei": {
+    "sounds": [
+      "sifong_sounds/zhin_yin_ni_tai_mei.ogg"
+    ],
+    "subtitle": "subtitles.sifongcraft.zhin_yin_ni_tai_mei"
+  },
+  "yiguo_huangjia_kongjunqige": {
+    "sounds": [
+      "sifong_sounds/yiguo_huangjia_kongjunqige.ogg"
+    ],
+    "subtitle": "subtitles.sifongcraft.yiguo_huangjia_kongjunqige"
+  },
+  "yihetuange": {
+    "sounds": [
+      "sifong_sounds/yihetuange.ogg"
+    ],
+    "subtitle": "subtitles.sifongcraft.yihetuange"
+  },
+  "pengyoudejiu": {
+    "sounds": [
+      "sifong_sounds/pengyoudejiu.ogg"
+    ],
+    "subtitle": "subtitles.sifongcraft.pengyoudejiu"
+  },
+  "sifong_song_1": {
+    "sounds": [
+      "sifong_sounds/sifong_song_1.ogg"
+    ],
+    "subtitle": "subtitles.sifongcraft.sifong_song_1"
+  },
+  "sifong_song_2": {
+    "sounds": [
+      "sifong_sounds/sifong_song_2.ogg"
+    ],
+    "subtitle": "subtitles.sifongcraft.sifong_song_2"
+  },
+  "sifong_song_3": {
+    "sounds": [
+      "sifong_sounds/sifong_song_3.ogg"
+    ],
+    "subtitle": "subtitles.sifongcraft.sifong_song_3"
+  },
+  "sifong_song_4": {
+    "sounds": [
+      "sifong_sounds/sifong_song_4.ogg"
+    ],
+    "subtitle": "subtitles.sifongcraft.sifong_song_4"
+  }
+}
