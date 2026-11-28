@@ -10,9 +10,9 @@
   "contact": {},
   "license": "All Rights Reserved",
   "icon": "assets/sifongcraft/icon.png",
-  "environment": "client",
+  "environment": "*",
   "entrypoints": {
-    "client": [
+    "main": [
       "com.sifong.sifongcraft.SifongCraft"
     ]
   },

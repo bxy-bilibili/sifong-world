@@ -4,7 +4,11 @@ import com.sifong.sifongcraft.SifongSpinManager;
 import com.sifong.sifongcraft.SifongUtils;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.network.ClientPlayerEntity;
+import net.minecraft.client.sound.PositionedSoundInstance;
+import net.minecraft.client.sound.SoundInstance;
+import net.minecraft.client.sound.SoundManager;
 import net.minecraft.entity.Entity;
+import net.minecraft.registry.Registries;
 import net.minecraft.sound.SoundCategory;
 import net.minecraft.sound.SoundEvent;
 import net.minecraft.util.Identifier;
@@ -13,8 +17,6 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-
-import java.util.Optional;
 
 @Mixin(MinecraftClient.class)
 public abstract class MinecraftClientMixin {
@@ -25,6 +27,7 @@ public abstract class MinecraftClientMixin {
         if (client.player == null || client.world == null) return;
 
         ClientPlayerEntity player = client.player;
+        SoundManager sm = client.getSoundManager();
 
         for (Entity entity : client.world.getEntities()) {
             if (entity == player) continue;
@@ -38,18 +41,26 @@ public abstract class MinecraftClientMixin {
                 SifongSpinManager.enterStun(entity);
                 String track = SifongUtils.getTrackFor(entity);
                 Identifier soundId = Identifier.of("sifongcraft", track);
-                SoundEvent se = new SoundEvent(soundId, Optional.empty());
-                client.world.playSound(
-                        null,
-                        entity.getX(),
-                        entity.getY(),
-                        entity.getZ(),
-                        se,
-                        SoundCategory.MASTER,
-                        1.0f,
-                        1.0f
-                );
+                SoundEvent se = Registries.SOUND_EVENT.get(soundId);
+                if (se != null) {
+                    PositionedSoundInstance si = new PositionedSoundInstance(
+                            se,
+                            SoundCategory.MASTER,
+                            1.0f,
+                            1.0f,
+                            net.minecraft.util.math.random.Random.create(),
+                            entity.getX(),
+                            entity.getY(),
+                            entity.getZ()
+                    );
+                    sm.play(si);
+                    SifongSpinManager.registerSound(entity, si);
+                }
             } else if (!inRange && SifongSpinManager.isStunned(entity)) {
+                SoundInstance playing = SifongSpinManager.getSound(entity);
+                if (playing != null) {
+                    sm.stop(playing);
+                }
                 SifongSpinManager.exitStun(entity);
             }
         }
