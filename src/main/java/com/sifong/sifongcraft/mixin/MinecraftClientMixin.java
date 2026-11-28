@@ -44,8 +44,7 @@ public abstract class MinecraftClientMixin {
                         1.0f,
                         true,
                         0,
-                        false,
-                        1.0f
+                        false
                 );
                 SifongSpinManager.setPlayingSong(entity, se);
                 SifongAudioClient.playSong(se, entity.getPos());
