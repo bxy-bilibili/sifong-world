@@ -2,6 +2,7 @@ package com.sifong.sifongcraft;
 
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.sound.PositionedSoundInstance;
+import net.minecraft.client.sound.SoundInstance;
 import net.minecraft.client.sound.SoundManager;
 import net.minecraft.entity.Entity;
 import net.minecraft.sound.SoundEvent;
@@ -23,7 +24,7 @@ public final class SifongAudioClient {
                 1.0f,
                 1.0f,
                 0,
-                net.minecraft.client.sound.SoundInstance.Category.MASTER,
+                SoundInstance.Category.MASTER,
                 pos.x,
                 pos.y,
                 pos.z,
