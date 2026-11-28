@@ -24,7 +24,7 @@ public final class SifongAudioClient {
                 SoundCategory.MASTER,
                 1.0f,
                 1.0f,
-                new java.util.Random(),
+                net.minecraft.util.math.random.Random.create(),
                 pos.x,
                 pos.y,
                 pos.z
