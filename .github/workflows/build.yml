@@ -3,8 +3,10 @@ name: Build
 on:
   push:
     branches: [ "main", "master" ]
+    tags: [ "v*" ]
   pull_request:
     branches: [ "main", "master" ]
+  workflow_dispatch:
 
 jobs:
   build:
@@ -32,9 +34,43 @@ jobs:
         run: |
           gradle build --no-daemon
 
-      - name: Upload artifacts
-        if: ${{ github.event_name == 'push' }}
+      - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: sifongcraft
+          name: sifongcraft-jar
           path: build/libs/*.jar
+
+  release:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+
+    steps:
+      - name: Download artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: sifongcraft-jar
+          path: dist
+
+      - name: List jars
+        run: ls -lh dist/
+
+      - name: Create release (tag push)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.jar
+          generate_release_notes: true
+
+      - name: Upload nightly to latest
+        if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: nightly-${{ github.run_number }}
+          files: dist/*.jar
+          generate_release_notes: false
+          prerelease: true
+          target_commitish: ${{ github.ref_name }}
