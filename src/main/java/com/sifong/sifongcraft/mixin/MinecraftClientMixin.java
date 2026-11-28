@@ -10,7 +10,6 @@ import net.minecraft.sound.SoundEvent;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.Vec3d;
-import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -26,9 +25,8 @@ public abstract class MinecraftClientMixin {
         if (!client.world.isClient()) return;
 
         ClientPlayerEntity player = client.player;
-        World world = client.world;
 
-        for (Entity entity : world.getEntities()) {
+        for (Entity entity : client.world.getEntities()) {
             if (entity == player) continue;
             if (!SifongUtils.isStunnable(entity)) continue;
             if (entity.isRemoved()) continue;
