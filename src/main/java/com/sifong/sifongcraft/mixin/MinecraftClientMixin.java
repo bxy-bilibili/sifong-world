@@ -7,7 +7,6 @@ import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.network.ClientPlayerEntity;
 import net.minecraft.entity.Entity;
 import net.minecraft.sound.SoundEvent;
-import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.Vec3d;
 import org.spongepowered.asm.mixin.Mixin;
@@ -38,12 +37,7 @@ public abstract class MinecraftClientMixin {
                 SifongSpinManager.enterStun(entity);
                 String track = SifongUtils.getTrackFor(entity);
                 Identifier soundId = Identifier.of("sifongcraft", track);
-                SoundEvent se = SoundEvent.create(
-                        soundId,
-                        Text.of(track),
-                        1.0f,
-                        true
-                );
+                SoundEvent se = new SoundEvent(soundId);
                 SifongSpinManager.setPlayingSong(entity, se);
                 SifongAudioClient.playSong(se, entity.getPos());
             } else if (!inRange && SifongSpinManager.isStuned(entity)) {
