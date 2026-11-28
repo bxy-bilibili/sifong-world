@@ -14,7 +14,8 @@ public final class SifongAudioClient {
 
     public static void playSong(SoundEvent se, Vec3d pos) {
         MinecraftClient client = MinecraftClient.getInstance();
-        SoundManager sm = client.soundManager;
+        if (client == null) return;
+        SoundManager sm = client.getSoundManager();
         if (sm == null) return;
 
         SoundInstance si = new PositionedSoundInstance(
@@ -23,7 +24,7 @@ public final class SifongAudioClient {
                 1.0f,
                 1.0f,
                 0,
-                PositionedSoundInstance.Category.MASTER,
+                SoundInstance.Category.MASTER,
                 pos.x,
                 pos.y,
                 pos.z,

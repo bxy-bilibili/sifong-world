@@ -30,6 +30,10 @@ public abstract class LivingEntityMixin {
         LivingEntity self = (LivingEntity) (Object) this;
         if (!SifongUtils.isStunnable(self)) return;
         if (!SifongSpinManager.isStuned(self)) return;
-        movementInput.set(0, 0, 0);
+        if (movementInput != null) {
+            movementInput.x = 0;
+            movementInput.y = 0;
+            movementInput.z = 0;
+        }
     }
 }

@@ -34,7 +34,7 @@ public abstract class MinecraftClientMixin {
             if (entity.isRemoved()) continue;
 
             Vec3d diff = entity.getPos().subtract(player.getPos());
-            boolean inRange = diff.squaredLength() <= 9.0;
+            boolean inRange = diff.lengthSquared() <= 9.0;
 
             if (inRange && !SifongSpinManager.isStuned(entity)) {
                 SifongSpinManager.enterStun(entity);
