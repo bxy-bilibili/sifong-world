@@ -12,8 +12,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(LivingEntity.class)
 public abstract class LivingEntityMixin {
 
-    @Inject(method = "aiStep", at = @At("HEAD"), cancellable = true)
-    private void sifong_preAiStep(CallbackInfo ci) {
+    @Inject(method = "tickMovement", at = @At("HEAD"), cancellable = true)
+    private void sifong_preTickMovement(CallbackInfo ci) {
         LivingEntity self = (LivingEntity) (Object) this;
         if (!SifongUtils.isStunnable(self)) return;
         if (self.isRemoved()) return;
