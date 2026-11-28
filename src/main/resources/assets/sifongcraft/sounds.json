@@ -1,68 +1,46 @@
 {
   "xing_cha_hui": {
-    "sounds": [
-      "sifong_sounds/xing_cha_hui.ogg"
-    ],
+    "sounds": ["sifong_sounds/xing_cha_hui"],
     "subtitle": "subtitles.sifongcraft.xing_cha_hui"
   },
   "dongnan_kuxingshan": {
-    "sounds": [
-      "sifong_sounds/dongnan_kuxingshan.ogg"
-    ],
+    "sounds": ["sifong_sounds/dongnan_kuxingshan"],
     "subtitle": "subtitles.sifongcraft.dongnan_kuxingshan"
   },
   "jiangjieshi": {
-    "sounds": [
-      "sifong_sounds/jiangjieshi.ogg"
-    ],
+    "sounds": ["sifong_sounds/jiangjieshi"],
     "subtitle": "subtitles.sifongcraft.jiangjieshi"
   },
   "zhin_yin_ni_tai_mei": {
-    "sounds": [
-      "sifong_sounds/zhin_yin_ni_tai_mei.ogg"
-    ],
+    "sounds": ["sifong_sounds/zhin_yin_ni_tai_mei"],
     "subtitle": "subtitles.sifongcraft.zhin_yin_ni_tai_mei"
   },
   "yiguo_huangjia_kongjunqige": {
-    "sounds": [
-      "sifong_sounds/yiguo_huangjia_kongjunqige.ogg"
-    ],
+    "sounds": ["sifong_sounds/yiguo_huangjia_kongjunqige"],
     "subtitle": "subtitles.sifongcraft.yiguo_huangjia_kongjunqige"
   },
   "yihetuange": {
-    "sounds": [
-      "sifong_sounds/yihetuange.ogg"
-    ],
+    "sounds": ["sifong_sounds/yihetuange"],
     "subtitle": "subtitles.sifongcraft.yihetuange"
   },
   "pengyoudejiu": {
-    "sounds": [
-      "sifong_sounds/pengyoudejiu.ogg"
-    ],
+    "sounds": ["sifong_sounds/pengyoudejiu"],
     "subtitle": "subtitles.sifongcraft.pengyoudejiu"
   },
   "sifong_song_1": {
-    "sounds": [
-      "sifong_sounds/sifong_song_1.ogg"
-    ],
+    "sounds": ["sifong_sounds/sifong_song_1"],
     "subtitle": "subtitles.sifongcraft.sifong_song_1"
   },
   "sifong_song_2": {
-    "sounds": [
-      "sifong_sounds/sifong_song_2.ogg"
-    ],
+    "sounds": ["sifong_sounds/sifong_song_2"],
     "subtitle": "subtitles.sifongcraft.sifong_song_2"
   },
   "sifong_song_3": {
-    "sounds": [
-      "sifong_sounds/sifong_song_3.ogg"
-    ],
+    "sounds": ["sifong_sounds/sifong_song_3"],
     "subtitle": "subtitles.sifongcraft.sifong_song_3"
   },
   "sifong_song_4": {
-    "sounds": [
-      "sifong_sounds/sifong_song_4.ogg"
-    ],
+    "sounds": ["sifong_sounds/sifong_song_4"],
     "subtitle": "subtitles.sifongcraft.sifong_song_4"
   }
 }
