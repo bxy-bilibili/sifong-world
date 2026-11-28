@@ -4,54 +4,41 @@ import java.util.HashMap;
 import java.util.Map;
 
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.LivingEntity;
 import net.minecraft.sound.SoundEvent;
 
 public final class SifongSpinManager {
 
-    private static final Map<Entity, Float> spinAngles = new HashMap<>();
+    private static final Map<Entity, Boolean> stunned = new HashMap<>();
     private static final Map<Entity, Float> spinSpeeds = new HashMap<>();
-    private static final Map<Entity, Boolean> stuned = new HashMap<>();
-    private static final Map<Entity, SoundEvent> playingSong = new HashMap<>();
 
     private SifongSpinManager() {}
 
     public static void enterStun(Entity mob) {
-        stuned.put(mob, true);
-        spinAngles.put(mob, mob.getYaw());
+        stunned.put(mob, true);
         spinSpeeds.put(mob, 10f);
-        playingSong.remove(mob);
     }
 
     public static void tickSpin(Entity mob) {
-        if (!Boolean.TRUE.equals(stuned.get(mob))) return;
+        if (!Boolean.TRUE.equals(stunned.get(mob))) return;
         float curYaw = mob.getYaw();
         float curSpeed = spinSpeeds.getOrDefault(mob, 10f);
-        float newSpeed = curSpeed * 1.06f;
+        float newSpeed = curSpeed * 1.08f;
         if (newSpeed > 60f) newSpeed = 60f;
-        mob.setYaw(curYaw + newSpeed);
+        float newYaw = curYaw + newSpeed;
+        mob.setYaw(newYaw);
+        if (mob instanceof LivingEntity living) {
+            living.bodyYaw = newYaw;
+        }
         spinSpeeds.put(mob, newSpeed);
     }
 
-    public static float getSpinAngle(Entity mob) {
-        return spinAngles.getOrDefault(mob, 0f);
-    }
-
     public static void exitStun(Entity mob) {
-        stuned.remove(mob);
-        spinAngles.remove(mob);
+        stunned.remove(mob);
         spinSpeeds.remove(mob);
-        playingSong.remove(mob);
     }
 
-    public static SoundEvent getPlayingSong(Entity mob) {
-        return playingSong.get(mob);
-    }
-
-    public static void setPlayingSong(Entity mob, SoundEvent se) {
-        playingSong.put(mob, se);
-    }
-
-    public static boolean isStuned(Entity mob) {
-        return Boolean.TRUE.equals(stuned.get(mob));
+    public static boolean isStunned(Entity mob) {
+        return Boolean.TRUE.equals(stunned.get(mob));
     }
 }

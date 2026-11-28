@@ -1,12 +1,11 @@
 package com.sifong.sifongcraft.mixin;
 
-import com.sifong.sifongcraft.SifongAudioClient;
 import com.sifong.sifongcraft.SifongSpinManager;
 import com.sifong.sifongcraft.SifongUtils;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.network.ClientPlayerEntity;
 import net.minecraft.entity.Entity;
-import net.minecraft.registry.Registries;
+import net.minecraft.sound.SoundCategory;
 import net.minecraft.sound.SoundEvent;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.Vec3d;
@@ -15,6 +14,8 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+import java.util.Optional;
+
 @Mixin(MinecraftClient.class)
 public abstract class MinecraftClientMixin {
 
@@ -22,7 +23,6 @@ public abstract class MinecraftClientMixin {
     private void sifong_clientTick(CallbackInfo ci) {
         MinecraftClient client = (MinecraftClient) (Object) this;
         if (client.player == null || client.world == null) return;
-        if (!client.world.isClient()) return;
 
         ClientPlayerEntity player = client.player;
 
@@ -34,16 +34,22 @@ public abstract class MinecraftClientMixin {
             Vec3d diff = entity.getPos().subtract(player.getPos());
             boolean inRange = diff.lengthSquared() <= 9.0;
 
-            if (inRange && !SifongSpinManager.isStuned(entity)) {
+            if (inRange && !SifongSpinManager.isStunned(entity)) {
                 SifongSpinManager.enterStun(entity);
                 String track = SifongUtils.getTrackFor(entity);
                 Identifier soundId = Identifier.of("sifongcraft", track);
-                SoundEvent se = Registries.SOUND_EVENT.get(soundId);
-                if (se != null) {
-                    SifongSpinManager.setPlayingSong(entity, se);
-                    SifongAudioClient.playSong(se, entity.getPos());
-                }
-            } else if (!inRange && SifongSpinManager.isStuned(entity)) {
+                SoundEvent se = new SoundEvent(soundId, Optional.empty());
+                client.world.playSound(
+                        null,
+                        entity.getX(),
+                        entity.getY(),
+                        entity.getZ(),
+                        se,
+                        SoundCategory.MASTER,
+                        1.0f,
+                        1.0f
+                );
+            } else if (!inRange && SifongSpinManager.isStunned(entity)) {
                 SifongSpinManager.exitStun(entity);
             }
         }

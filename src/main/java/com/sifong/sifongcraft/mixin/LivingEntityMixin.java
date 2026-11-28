@@ -17,7 +17,7 @@ public abstract class LivingEntityMixin {
         if (!SifongUtils.isStunnable(self)) return;
         if (self.isRemoved()) return;
 
-        if (SifongSpinManager.isStuned(self)) {
+        if (SifongSpinManager.isStunned(self)) {
             SifongSpinManager.tickSpin(self);
             self.setVelocity(0, 0, 0);
             ci.cancel();
