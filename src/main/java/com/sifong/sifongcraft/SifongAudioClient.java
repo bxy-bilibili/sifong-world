@@ -1,5 +1,7 @@
 package com.sifong.sifongcraft;
 
+import java.util.Optional;
+
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.sound.PositionedSoundInstance;
 import net.minecraft.client.sound.SoundManager;
@@ -19,15 +21,13 @@ public final class SifongAudioClient {
 
         PositionedSoundInstance si = new PositionedSoundInstance(
                 se,
-                true,
-                1.0f,
-                1.0f,
-                0L,
                 SoundCategory.MASTER,
+                1.0f,
+                1.0f,
+                new java.util.Random(),
                 pos.x,
                 pos.y,
-                pos.z,
-                -1
+                pos.z
         );
         sm.play(si);
     }
