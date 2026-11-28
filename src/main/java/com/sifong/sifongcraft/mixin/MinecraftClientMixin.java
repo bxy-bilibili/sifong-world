@@ -8,11 +8,11 @@ import net.minecraft.client.sound.PositionedSoundInstance;
 import net.minecraft.client.sound.SoundInstance;
 import net.minecraft.client.sound.SoundManager;
 import net.minecraft.entity.Entity;
-import net.minecraft.registry.Registries;
 import net.minecraft.sound.SoundCategory;
-import net.minecraft.sound.SoundEvent;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.Vec3d;
+import net.minecraft.util.math.random.Random;
+import net.minecraft.client.sound.SoundInstance.AttenuationType;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -41,21 +41,22 @@ public abstract class MinecraftClientMixin {
                 SifongSpinManager.enterStun(entity);
                 String track = SifongUtils.getTrackFor(entity);
                 Identifier soundId = Identifier.of("sifongcraft", track);
-                SoundEvent se = Registries.SOUND_EVENT.get(soundId);
-                if (se != null) {
-                    PositionedSoundInstance si = new PositionedSoundInstance(
-                            se,
-                            SoundCategory.MASTER,
-                            1.0f,
-                            1.0f,
-                            net.minecraft.util.math.random.Random.create(),
-                            entity.getX(),
-                            entity.getY(),
-                            entity.getZ()
-                    );
-                    sm.play(si);
-                    SifongSpinManager.registerSound(entity, si);
-                }
+                PositionedSoundInstance si = new PositionedSoundInstance(
+                        soundId,
+                        SoundCategory.MASTER,
+                        1.0f,
+                        1.0f,
+                        Random.create(),
+                        true,
+                        0,
+                        AttenuationType.LINEAR,
+                        entity.getX(),
+                        entity.getY(),
+                        entity.getZ(),
+                        false
+                );
+                sm.play(si);
+                SifongSpinManager.registerSound(entity, si);
             } else if (!inRange && SifongSpinManager.isStunned(entity)) {
                 SoundInstance playing = SifongSpinManager.getSound(entity);
                 if (playing != null) {
