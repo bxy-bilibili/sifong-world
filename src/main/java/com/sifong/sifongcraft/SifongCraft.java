@@ -32,7 +32,7 @@ public class SifongCraft implements ModInitializer {
             boolean anyInRange = false;
             World world = player.getWorld();
 
-            for (Entity e : world.getEntities()) {
+            for (Entity e : world.getEntityLookup()) {
                 if (!SifongUtils.isStunnable(e)) continue;
                 if (e.isRemoved()) continue;
                 Vec3d diff = e.getPos().subtract(player.getPos());
