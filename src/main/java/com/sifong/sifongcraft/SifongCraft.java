@@ -19,7 +19,7 @@ public class SifongCraft implements ModInitializer {
 
     public static final String MOD_ID = "sifongcraft";
     private static final Logger LOGGER = LoggerFactory.getLogger("SifongCraft");
-    private static final Map<ServerPlayerEntity, String> playing = new HashMap<>();
+    private static final Map<ServerPlayerEntity, Boolean> playing = new HashMap<>();
 
     @Override
     public void onInitialize() {
@@ -29,7 +29,7 @@ public class SifongCraft implements ModInitializer {
 
     private void onServerTick(MinecraftServer server) {
         for (ServerPlayerEntity player : server.getPlayerManager().getPlayerList()) {
-            boolean anyInRange = false;
+            Entity triggerEntity = null;
 
             for (ServerWorld world : server.getWorlds()) {
                 for (Entity e : world.iterateEntities()) {
@@ -38,27 +38,29 @@ public class SifongCraft implements ModInitializer {
                     if (e.isRemoved()) continue;
                     Vec3d diff = e.getPos().subtract(player.getPos());
                     if (diff.lengthSquared() <= 9.0) {
-                        anyInRange = true;
+                        triggerEntity = e;
                         break;
                     }
                 }
-                if (anyInRange) break;
+                if (triggerEntity != null) break;
             }
 
-            if (anyInRange && !playing.containsKey(player)) {
-                String track = SifongUtils.getRandomTrack();
+            boolean wasPlaying = playing.containsKey(player);
+
+            if (triggerEntity != null && !wasPlaying) {
+                String track = SifongUtils.getTrackFor(triggerEntity);
                 String cmd = "playsound sifongcraft:" + track + " master @s";
                 ParseResults<ServerCommandSource> parse =
                         server.getCommandManager().getDispatcher().parse(cmd, player.getCommandSource());
                 server.getCommandManager().execute(parse, cmd);
-                playing.put(player, track);
+                playing.put(player, true);
                 LOGGER.info("SifongCraft playsound: " + cmd);
-            } else if (!anyInRange && playing.containsKey(player)) {
-                String track = playing.remove(player);
-                String cmd = "stopsound @s sifongcraft:" + track;
+            } else if (triggerEntity == null && wasPlaying) {
+                String cmd = "stopsound @a";
                 ParseResults<ServerCommandSource> parse =
                         server.getCommandManager().getDispatcher().parse(cmd, player.getCommandSource());
                 server.getCommandManager().execute(parse, cmd);
+                playing.remove(player);
                 LOGGER.info("SifongCraft stopsound: " + cmd);
             }
         }
