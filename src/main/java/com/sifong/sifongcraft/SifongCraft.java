@@ -17,7 +17,7 @@ public class SifongCraft implements ModInitializer {
 
     private static final String[] TRACKS = {
         "xing_cha_hui", "dongnan_kuxingshan", "jiangjieshi",
-        "zhin_yin_ni_tai_mei", "yiguo_huangjia_kongjunqige",
+        "zhi_yin_ni_tai_mei", "yiguo_huangjia_kongjunqige",
         "yihetuange", "pengyoudejiu",
         "sifong_song_1", "sifong_song_2", "sifong_song_3", "sifong_song_4"
     };

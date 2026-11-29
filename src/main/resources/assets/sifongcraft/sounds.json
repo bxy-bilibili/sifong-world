@@ -11,9 +11,9 @@
     "sounds": ["sifongcraft:sifong_sounds/jiangjieshi"],
     "subtitle": "subtitles.sifongcraft.jiangjieshi"
   },
-  "zhin_yin_ni_tai_mei": {
-    "sounds": ["sifongcraft:sifong_sounds/zhin_yin_ni_tai_mei"],
-    "subtitle": "subtitles.sifongcraft.zhin_yin_ni_tai_mei"
+  "zhi_yin_ni_tai_mei": {
+    "sounds": ["sifongcraft:sifong_sounds/zhi_yin_ni_tai_mei"],
+    "subtitle": "subtitles.sifongcraft.zhi_yin_ni_tai_mei"
   },
   "yiguo_huangjia_kongjunqige": {
     "sounds": ["sifongcraft:sifong_sounds/yiguo_huangjia_kongjunqige"],

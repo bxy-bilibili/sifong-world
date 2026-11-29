@@ -133,7 +133,7 @@ public final class SifongUtils {
         if (entity instanceof ZombieVillagerEntity || entity instanceof VillagerEntity)
             return pick("dongnan_kuxingshan", "jiangjieshi");
         if (entity instanceof ChickenEntity)
-            return "zhin_yin_ni_tai_mei";
+            return "zhi_yin_ni_tai_mei";
         if (entity instanceof VexEntity)
             return "yiguo_huangjia_kongjunqige";
         if (entity instanceof ZombifiedPiglinEntity)
