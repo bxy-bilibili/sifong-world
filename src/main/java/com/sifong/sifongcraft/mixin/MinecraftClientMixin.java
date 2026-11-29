@@ -5,22 +5,14 @@ import com.sifong.sifongcraft.SifongUtils;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.network.ClientPlayerEntity;
 import net.minecraft.entity.Entity;
-import net.minecraft.registry.Registries;
-import net.minecraft.sound.SoundCategory;
-import net.minecraft.sound.SoundEvent;
-import net.minecraft.util.Identifier;
 import net.minecraft.util.math.Vec3d;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 @Mixin(MinecraftClient.class)
 public abstract class MinecraftClientMixin {
-
-    private static final Logger LOG = LoggerFactory.getLogger("SifongCraft");
 
     @Inject(method = "tick", at = @At("HEAD"))
     private void sifong_clientTick(CallbackInfo ci) {
@@ -39,29 +31,6 @@ public abstract class MinecraftClientMixin {
 
             if (inRange && !SifongSpinManager.isStunned(entity)) {
                 SifongSpinManager.enterStun(entity);
-                String track = SifongUtils.getTrackFor(entity);
-                Identifier soundId = Identifier.of("sifongcraft", track);
-                SoundEvent se = Registries.SOUND_EVENT.get(soundId);
-                if (se != null) {
-                    client.world.playSound(
-                            null,
-                            entity.getX(),
-                            entity.getY(),
-                            entity.getZ(),
-                            se,
-                            SoundCategory.MASTER,
-                            1.0f,
-                            1.0f
-                    );
-                    LOG.info("SifongCraft playing: " + soundId);
-                } else {
-                    LOG.warn("SifongCraft NOT FOUND in registry: " + soundId);
-                    if (Registries.SOUND_EVENT.containsId(soundId)) {
-                        LOG.info("  but containsId=true, weird");
-                    } else {
-                        LOG.info("  containsId=false");
-                    }
-                }
             } else if (!inRange && SifongSpinManager.isStunned(entity)) {
                 SifongSpinManager.exitStun(entity);
             }

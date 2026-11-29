@@ -152,4 +152,15 @@ public final class SifongUtils {
     private static String pickRandom(String[] options) {
         return options[RANDOM.nextInt(options.length)];
     }
+
+    private static final String[] ALL_TRACKS = {
+        "xing_cha_hui", "dongnan_kuxingshan", "jiangjieshi",
+        "zhi_yin_ni_tai_mei", "yiguo_huangjia_kongjunqige",
+        "yihetuange", "pengyoudejiu",
+        "sifong_song_1", "sifong_song_2", "sifong_song_3", "sifong_song_4"
+    };
+
+    public static String getRandomTrack() {
+        return pickRandom(ALL_TRACKS);
+    }
 }
