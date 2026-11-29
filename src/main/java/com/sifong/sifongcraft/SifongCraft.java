@@ -8,7 +8,6 @@ import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.command.CommandManager;
-import net.minecraft.server.command.ServerCommandSource;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.entity.Entity;
 import net.minecraft.util.math.Vec3d;
@@ -33,10 +32,10 @@ public class SifongCraft implements ModInitializer {
             boolean anyInRange = false;
             World world = player.getWorld();
 
-            for (Entity entity : world.getEntities()) {
-                if (!SifongUtils.isStunnable(entity)) continue;
-                if (entity.isRemoved()) continue;
-                Vec3d diff = entity.getPos().subtract(player.getPos());
+            for (Entity e : world.getEntities()) {
+                if (!SifongUtils.isStunnable(e)) continue;
+                if (e.isRemoved()) continue;
+                Vec3d diff = e.getPos().subtract(player.getPos());
                 if (diff.lengthSquared() <= 9.0) {
                     anyInRange = true;
                     break;
@@ -46,27 +45,17 @@ public class SifongCraft implements ModInitializer {
             if (anyInRange && !playing.containsKey(player)) {
                 String track = SifongUtils.getRandomTrack();
                 String cmd = "playsound sifongcraft:" + track + " master @s";
-                ParseResults<ServerCommandSource> parse = server.getCommandManager().getDispatcher().parse(
-                        cmd,
-                        server.getCommandManager().getCommandSource()
-                                .withWorld(player.getWorld())
-                                .withPosition(player.getPos())
-                                .withEntity(player)
-                );
-                server.getCommandManager().execute(parse);
+                ParseResults<net.minecraft.server.command.ServerCommandSource> parse =
+                        server.getCommandManager().getDispatcher().parse(cmd, player.getCommandSource());
+                server.getCommandManager().execute(parse, cmd);
                 playing.put(player, track);
                 LOGGER.info("SifongCraft playsound: " + cmd);
             } else if (!anyInRange && playing.containsKey(player)) {
                 String track = playing.remove(player);
                 String cmd = "stopsound @s sifongcraft:" + track;
-                ParseResults<ServerCommandSource> parse = server.getCommandManager().getDispatcher().parse(
-                        cmd,
-                        server.getCommandManager().getCommandSource()
-                                .withWorld(player.getWorld())
-                                .withPosition(player.getPos())
-                                .withEntity(player)
-                );
-                server.getCommandManager().execute(parse);
+                ParseResults<net.minecraft.server.command.ServerCommandSource> parse =
+                        server.getCommandManager().getDispatcher().parse(cmd, player.getCommandSource());
+                server.getCommandManager().execute(parse, cmd);
                 LOGGER.info("SifongCraft stopsound: " + cmd);
             }
         }
