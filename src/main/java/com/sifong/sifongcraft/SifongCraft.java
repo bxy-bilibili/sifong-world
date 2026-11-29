@@ -7,7 +7,6 @@ import com.mojang.brigadier.ParseResults;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.server.MinecraftServer;
-import net.minecraft.server.command.CommandManager;
 import net.minecraft.server.command.ServerCommandSource;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
@@ -31,16 +30,19 @@ public class SifongCraft implements ModInitializer {
     private void onServerTick(MinecraftServer server) {
         for (ServerPlayerEntity player : server.getPlayerManager().getPlayerList()) {
             boolean anyInRange = false;
-            ServerWorld world = (ServerWorld) player.getWorld();
 
-            for (Entity e : world.getEntities()) {
-                if (!SifongUtils.isStunnable(e)) continue;
-                if (e.isRemoved()) continue;
-                Vec3d diff = e.getPos().subtract(player.getPos());
-                if (diff.lengthSquared() <= 9.0) {
-                    anyInRange = true;
-                    break;
+            for (ServerWorld world : server.getWorlds()) {
+                for (Entity e : world.iterateEntities()) {
+                    if (e == player) continue;
+                    if (!SifongUtils.isStunnable(e)) continue;
+                    if (e.isRemoved()) continue;
+                    Vec3d diff = e.getPos().subtract(player.getPos());
+                    if (diff.lengthSquared() <= 9.0) {
+                        anyInRange = true;
+                        break;
+                    }
                 }
+                if (anyInRange) break;
             }
 
             if (anyInRange && !playing.containsKey(player)) {
