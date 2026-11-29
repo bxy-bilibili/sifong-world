@@ -28,3 +28,7 @@ run/
 
 # mac
 .DS_Store
+
+# test files
+latest.log
+*.jar
